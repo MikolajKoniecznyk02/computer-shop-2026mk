@@ -131,3 +131,17 @@ signOut vs revokeOtherSessions vs revokeSessions, wynik testów i pokazu w dwóc
 ### Ograniczenia
 Brak checkoutu (przycisk nieaktywny), brak rezerwacji stanu, brak paginacji, tylko GitHub, brak limitu żądań (rate limit), layout czyta sesję więc strony są dynamiczne,
 awaria bazy w nagłówku daje komunikat zamiast błędu całej strony, produkcyjny URL OAuth w Lab 10.
+
+
+## neon database pass: npg_HQjD8vLwZY5y
+
+## pooling postgresql://computer_shop_owner:npg_HQjD8vLwZY5y@ep-wandering-firefly-b9nfar3h-pooler.c-7.eu-central-1.aws.neon.tech/computer_shop?sslmode=require
+
+## bez pooling postgresql://computer_shop_owner:npg_HQjD8vLwZY5y@ep-wandering-firefly-b9nfar3h.c-7.eu-central-1.aws.neon.tech/computer_shop?sslmode=require
+
+$env:DATABASE_URL = "postgresql://app_runtime:993681c5118a1ddf5798ac7e97710baf1573e6c1a3da28eb@ep-wandering-firefly-b9nfar3h.c-7.eu-central-1.aws.neon.tech/computer_shop?sslmode=require"
+'SELECT count(*) FROM "Product";' | docker run --rm -i -e DATABASE_URL postgres:17 sh -c 'psql "$DATABASE_URL"'
+
+$env:DATABASE_URL = "postgresql://app_runtime:993681c5118a1ddf5798ac7e97710baf1573e6c1a3da28eb@ep-wandering-firefly-b9nfar3h-pooler.c-7.eu-central-1.aws.neon.tech/computer_shop?sslmode=require"
+'SELECT count(*) FROM "Product";' | docker run --rm -i -e DATABASE_URL postgres:17 sh -c 'psql "$DATABASE_URL"'
+'DROP TABLE "Cart";' | docker run --rm -i -e DATABASE_URL postgres:17 sh -c 'psql "$DATABASE_URL"'

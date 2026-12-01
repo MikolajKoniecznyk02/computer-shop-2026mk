@@ -9,7 +9,12 @@ export function getPrisma(): PrismaClient {
         const connectionString = process.env.DATABASE_URL;
         if (!connectionString) throw new Error('Brak zmiennej DATABASE_URL');
         globalForPrisma.__prisma = new PrismaClient({
-            adapter: new PrismaPg({ connectionString }),
+            adapter: new PrismaPg({
+                connectionString,
+                max: 5, // limit puli na jedną instancję funkcji
+                idleTimeoutMillis: 10_000,
+                connectionTimeoutMillis: 10_000,
+            }),
         });
     }
     return globalForPrisma.__prisma;
