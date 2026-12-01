@@ -21,8 +21,10 @@ async function main() {
         const raw = JSON.parse(await readFile(path.join(process.cwd(), 'data', 'products.json'), 'utf-8'));
         const products = validateProducts(raw); // cały plik zwalidowany PRZED jakimkolwiek zapisem
         await importCatalog(prisma, products);
-        await importDemo(prisma, products);
-        console.log(`Seed OK: 4 kategorie, ${products.length} produktów, konto demo, koszyk, 4 zamówienia`);
+        if (process.env.SEED_DEMO === '1') {
+            await importDemo(prisma, products);
+        }
+        console.log(`Seed OK: 4 kategorie, ${products.length} produktów${process.env.SEED_DEMO === '1' ? ', dane demo' : ''}`);
     } finally {
         await prisma.$disconnect();
     }
