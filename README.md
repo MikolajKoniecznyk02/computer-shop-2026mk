@@ -131,3 +131,4 @@ signOut vs revokeOtherSessions vs revokeSessions, wynik testów i pokazu w dwóc
 ### Ograniczenia
 Brak checkoutu (przycisk nieaktywny), brak rezerwacji stanu, brak paginacji, tylko GitHub, brak limitu żądań (rate limit), layout czyta sesję więc strony są dynamiczne,
 awaria bazy w nagłówku daje komunikat zamiast błędu całej strony, produkcyjny URL OAuth w Lab 10.
+

@@ -47,3 +47,6 @@ next-env.d.ts
 !.env.example
 /lib/generated
 /auth.prisma
+
+#backup
+/backups

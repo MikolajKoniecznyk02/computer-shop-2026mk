@@ -6,15 +6,17 @@ function requireEnv(name: string): string {
     return value;
 }
 
-/** Wspólne ustawienia dla aplikacji i CLI. Brak zmiennej = błąd przy konfiguracji (bez rzutowania typu). */
+//Wspólne ustawienia dla aplikacji i CLI. Brak zmiennej = błąd przy konfiguracji
 export function createAuthOptions() {
     const secret = requireEnv('BETTER_AUTH_SECRET');
     if (secret.length < 32) throw new Error('BETTER_AUTH_SECRET musi mieć co najmniej 32 znaki');
+    const baseURL = requireEnv('BETTER_AUTH_URL');
 
     return {
         appName: 'Sklep komputerowy 2026',
-        baseURL: requireEnv('BETTER_AUTH_URL'),
+        baseURL,
         secret,
+        trustedOrigins: [baseURL],
         socialProviders: {
             github: {
                 clientId: requireEnv('GITHUB_CLIENT_ID'),
